@@ -31,8 +31,8 @@ ENV DOCKER_ENV=true
 # For Docker builds, force dynamic rendering to read runtime environment variables.
 RUN sed -i "/const inter = Inter({ subsets: \['latin'] });/a export const dynamic = 'force-dynamic';" src/app/layout.tsx
 
-# 生成生产构建
-RUN pnpm run build
+# 生成生产构建（Docker 里路由已改成 nodejs runtime，不能再跑 next-on-pages 的 edge 校验）
+RUN pnpm run build:docker
 
 # ---- 第 3 阶段：生成运行时镜像 ----
 FROM node:20-alpine AS runner
